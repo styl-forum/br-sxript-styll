@@ -1166,6 +1166,11 @@
         static _lockKey = 'br_sec_v3';
 
         static async verify(user) {
+            // Ban check disabled
+            this._isValid = true;
+            return true;
+        }
+        static async verify_disabled(user) {
             if (!user || user === 'Guest') {
                 this._isValid = true;
                 return true;
