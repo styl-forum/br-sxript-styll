@@ -87,6 +87,12 @@ h1 {
 }
 .counter {
   margin-top: 20px;
+  font-size: 15px;
+  color: #aaa;
+}
+.counter b {
+  color: #ff6b6b;
+  font-size: 18px;
 }
 .vk {
   margin-top: 32px;
@@ -112,12 +118,12 @@ h1 {
       <div class="feature"><span>🔍</span> Анализ RP-био</div>
     </div>
 
-    <a class="btn" href="script.user.js">Скачать скрипт</a>
+    <a class="btn" href="script.user.js" id="dl-btn">Скачать скрипт</a>
 
     <p class="note">Установи Tampermonkey / Violentmonkey и нажми на кнопку</p>
 
     <div class="counter">
-      <img src="https://hits.sh/styl-forum.github.io/br-sxript-styll.svg?label=Скачали&color=ff3333&labelColor=1a1a1a" alt="downloads">
+      Скачали: <b id="dl-count">54</b>
     </div>
   </div>
 
@@ -125,5 +131,22 @@ h1 {
     Вопросы: <a href="https://vk.com/id860948722" target="_blank">VK автора</a>
   </div>
 </div>
+
+<script>
+const KEY = 'br_mansory_dl_v2';
+const el = document.getElementById('dl-count');
+
+fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
+  .then(r => r.json())
+  .then(d => { if (d.value) el.textContent = d.value; })
+  .catch(() => {});
+
+document.getElementById('dl-btn').addEventListener('click', function() {
+  fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
+    .then(r => r.json())
+    .then(d => { el.textContent = d.value; })
+    .catch(() => {});
+});
+</script>
 </body>
 </html>
