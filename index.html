@@ -123,7 +123,7 @@ h1 {
     <p class="note">Установи Tampermonkey / Violentmonkey и нажми на кнопку</p>
 
     <div class="counter">
-      Скачали: <b id="dl-count">54</b>
+      Скачали: <b id="dl-count">59</b>
     </div>
   </div>
 
@@ -133,19 +133,36 @@ h1 {
 </div>
 
 <script>
-const KEY = 'br_mansory_dl_v2';
+const KEY = 'br_mansory_dl_v3';
+const START = 59;
 const el = document.getElementById('dl-count');
 
 fetch('https://countapi.mileshilliard.com/api/v1/get/' + KEY)
   .then(r => r.json())
-  .then(d => { if (d.value) el.textContent = d.value; })
-  .catch(() => {});
+  .then(d => {
+    if (d && typeof d.value === 'number' && d.value >= START) {
+      el.textContent = d.value;
+    } else {
+      el.textContent = START;
+    }
+  })
+  .catch(() => { el.textContent = START; });
 
 document.getElementById('dl-btn').addEventListener('click', function() {
   fetch('https://countapi.mileshilliard.com/api/v1/hit/' + KEY)
     .then(r => r.json())
-    .then(d => { el.textContent = d.value; })
-    .catch(() => {});
+    .then(d => {
+      if (d && typeof d.value === 'number') {
+        el.textContent = d.value < START ? START + 1 : d.value;
+      } else {
+        var cur = parseInt(el.textContent, 10) || START;
+        el.textContent = cur + 1;
+      }
+    })
+    .catch(() => {
+      var cur = parseInt(el.textContent, 10) || START;
+      el.textContent = cur + 1;
+    });
 });
 </script>
 </body>
